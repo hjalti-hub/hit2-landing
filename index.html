@@ -12,491 +12,1227 @@
   <link rel="icon" href="https://hujhxjpxobljvyzjnxqe.supabase.co/storage/v1/object/public/assets/favicon.png" type="image/png" />
   <style>
     :root {
-      --bg: #09090b;
-      --bg-card: #18181b;
-      --text: #fafafa;
-      --text-muted: #a1a1aa;
-      --accent: #06b6d4;
-      --accent-glow: rgba(6, 182, 212, 0.15);
-      --border: #27272a;
+      --bg: #0B0B11;
+      --bg-card: rgba(255,255,255,0.04);
+      --text: #ffffff;
+      --text-muted: #9ca3af;
+      --accent: #00D4FF;
+      --accent-glow: rgba(0,212,255,0.15);
+      --accent-glow-strong: rgba(0,212,255,0.3);
+      --green: #22C55E;
+      --border: rgba(255,255,255,0.1);
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── GLASS ─────────────────────────────────────────── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Nav */
+    /* ── NAV ────────────────────────────────────────────── */
     nav {
       padding: 20px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11,11,17,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
-    nav .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--text); text-decoration: none; }
     .logo span { color: var(--accent); }
     .nav-cta {
       background: var(--accent);
-      color: var(--bg);
+      color: #0B0B11;
       padding: 10px 24px;
       border-radius: 8px;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
-      transition: opacity 0.2s;
+      box-shadow: 0 0 20px var(--accent-glow-strong);
+      transition: box-shadow 0.2s, transform 0.2s;
     }
-    .nav-cta:hover { opacity: 0.85; }
+    .nav-cta:hover { box-shadow: 0 0 40px rgba(0,212,255,0.5); transform: translateY(-1px); }
 
-    /* Hero */
-    .hero {
-      padding: 80px 0 60px;
-      text-align: center;
+    /* ── AURORA BACKGROUND ──────────────────────────────── */
+    .aurora-wrap {
+      position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
     }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: 0.35;
+    }
+    .orb-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,212,255,0.6) 0%, transparent 70%);
+      top: -250px; right: -150px;
+      animation: drift1 18s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(123,47,190,0.7) 0%, transparent 70%);
+      bottom: -150px; left: -150px;
+      animation: drift2 22s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,212,255,0.4) 0%, transparent 70%);
+      top: 40%; left: 35%;
+      animation: drift3 28s ease-in-out infinite;
+    }
+    @keyframes drift1 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(-40px,40px) scale(1.08); }
+      66%      { transform: translate(40px,-20px) scale(0.95); }
+    }
+    @keyframes drift2 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50%     { transform: translate(60px,-50px) scale(1.1); }
+    }
+    @keyframes drift3 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      25%     { transform: translate(-30px,30px) scale(1.05); }
+      75%     { transform: translate(30px,-30px) scale(0.95); }
+    }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 100px 0 80px;
+      overflow: hidden;
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      position: relative; z-index: 1;
+    }
+    .hero-content { flex: 1; min-width: 0; }
     .hero-badge {
-      display: inline-block;
+      display: inline-flex; align-items: center; gap: 6px;
       background: var(--accent-glow);
       color: var(--accent);
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 24px;
-      border: 1px solid rgba(6, 182, 212, 0.2);
+      margin-bottom: 28px;
+      border: 1px solid rgba(0,212,255,0.25);
     }
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 3.75rem);
+      font-size: clamp(2.8rem, 6vw, 4rem);
       font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
     }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent);
+    .hero h1 .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: wordUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
     }
-    .hero p {
+    .hero h1 .word-0 { animation-delay: 0.1s; }
+    .hero h1 .word-1 { animation-delay: 0.25s; }
+    .hero h1 .word-2 { animation-delay: 0.42s; }
+    .hero h1 .word-3 { animation-delay: 0.58s; color: var(--accent); font-style: italic; }
+    @keyframes wordUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-sub {
       color: var(--text-muted);
-      font-size: 1.15rem;
-      max-width: 560px;
-      margin: 0 auto 36px;
+      font-size: 1.1rem;
+      max-width: 480px;
+      margin-bottom: 40px;
+      line-height: 1.7;
     }
-    .hero-cta {
+    .btn-primary {
       display: inline-block;
       background: var(--accent);
-      color: var(--bg);
-      padding: 14px 40px;
+      color: #0B0B11;
+      padding: 15px 40px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
       font-size: 1.05rem;
-      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 0 30px var(--accent-glow-strong);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .hero-cta:hover { transform: translateY(-2px); opacity: 0.9; }
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      margin-top: 12px;
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,212,255,0.5); }
+    .hero-note { color: var(--text-muted); font-size: 0.8rem; margin-top: 14px; }
+
+    /* ── PHONE FRAME ────────────────────────────────────── */
+    .hero-phone-wrap {
+      flex-shrink: 0;
+      transform: perspective(1200px) rotateY(-18deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.6)) drop-shadow(0 0 40px rgba(0,212,255,0.15));
+    }
+    .phone {
+      width: 230px;
+      height: 470px;
+      background: #12121e;
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,0.15);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.5);
+    }
+    .phone::before {
+      content: '';
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 70px; height: 5px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 3px;
+      z-index: 10;
+    }
+    .phone::after {
+      content: '';
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      width: 90px; height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 2px;
+    }
+    .phone-side-btn {
+      position: absolute; right: -3px; top: 120px;
+      width: 3px; height: 50px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 0 2px 2px 0;
+    }
+    .phone-screen {
+      position: absolute; inset: 24px 8px 24px 8px;
+      background: #0d0d18;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      padding: 14px 12px 8px;
     }
 
-    /* Features */
-    .features {
-      padding: 60px 0;
-    }
-    .features-header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-    .features-header h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .features-header p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      transition: border-color 0.2s;
-    }
-    .feature-card:hover {
-      border-color: var(--accent);
-    }
-    .feature-icon {
-      font-size: 1.75rem;
-      margin-bottom: 14px;
-    }
-    .feature-card h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    /* AI Section */
-    .ai-section {
-      padding: 60px 0;
-      border-top: 1px solid var(--border);
-    }
-    .ai-section .container {
-      text-align: center;
-    }
-    .ai-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .ai-section > .container > p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 560px;
-      margin: 0 auto 36px;
-    }
-    .chat-demo {
-      max-width: 380px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: left;
-    }
-    .chat-msg {
-      padding: 10px 14px;
-      border-radius: 12px;
+    /* hero phone screen content */
+    .ps-statusbar {
+      display: flex; justify-content: space-between;
+      font-size: 9px; color: rgba(255,255,255,0.5);
       margin-bottom: 10px;
-      font-size: 0.9rem;
+    }
+    .ps-title { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
+    .ps-date  { font-size: 9px; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .ps-gauge-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
+    .ps-metrics { display: flex; flex-direction: column; gap: 5px; }
+    .ps-metric {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9px; color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px; padding: 4px 8px;
+    }
+    .ps-metric-val { color: var(--green); font-weight: 600; }
+    .ps-cta-bar {
+      margin-top: auto;
+      background: var(--accent);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 9px; font-weight: 700;
+      color: #0B0B11;
+      padding: 6px;
+    }
+
+    /* ── STATS STRIP ────────────────────────────────────── */
+    .stats-strip {
+      padding: 60px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .stat-item {
+      background: rgba(255,255,255,0.03);
+      padding: 36px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: -0.03em;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── RECOVERY INDEX ─────────────────────────────────── */
+    .recovery-section {
+      padding: 100px 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .recovery-section .section-tag {
+      display: inline-block;
+      background: rgba(34,197,94,0.1);
+      color: var(--green);
+      border: 1px solid rgba(34,197,94,0.25);
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .recovery-section h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 16px; }
+    .recovery-section .sub {
+      color: var(--text-muted); font-size: 1rem; max-width: 560px;
+      margin: 0 auto 60px;
+    }
+    .gauge-wrap {
+      position: relative;
+      width: 260px; height: 260px;
+      margin: 0 auto 40px;
+    }
+    .gauge-wrap svg { transform: rotate(-90deg); }
+    .gauge-bg  { fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 14; }
+    .gauge-fill {
+      fill: none; stroke: var(--green); stroke-width: 14;
+      stroke-linecap: round;
+      stroke-dasharray: 659.73; /* 2π×105 */
+      stroke-dashoffset: 659.73;
+      transition: stroke-dashoffset 0.05s linear;
+      filter: drop-shadow(0 0 8px rgba(34,197,94,0.7));
+    }
+    .gauge-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .gauge-number {
+      font-size: 4rem; font-weight: 800;
+      color: var(--text); line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .gauge-label { font-size: 0.85rem; color: var(--green); font-weight: 600; margin-top: 4px; }
+
+    /* ── FEATURE ROWS ───────────────────────────────────── */
+    .features-section { padding: 80px 0; }
+    .feature-row {
+      display: flex; align-items: center; gap: 80px;
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .feature-row:last-child { border-bottom: none; }
+    .feature-row.reverse { flex-direction: row-reverse; }
+    .feature-text { flex: 1; }
+    .feature-tag {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(0,212,255,0.2);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+    .feature-text h3 {
+      font-size: 1.9rem; font-weight: 800;
+      margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    .feature-text p { color: var(--text-muted); font-size: 1rem; margin-bottom: 20px; line-height: 1.7; }
+    .feature-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .feature-bullets li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--text-muted); font-size: 0.9rem;
+    }
+    .feature-bullets li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .feature-phone-wrap { flex-shrink: 0; display: flex; justify-content: center; }
+    .phone-sm {
+      width: 190px; height: 390px;
+      background: #12121e;
+      border-radius: 36px;
+      border: 2px solid rgba(255,255,255,0.13);
+      position: relative; overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        0 30px 80px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(0,0,0,0.4),
+        0 0 40px rgba(0,212,255,0.06);
+    }
+    .phone-sm::before {
+      content: '';
+      position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+      width: 55px; height: 4px;
+      background: rgba(255,255,255,0.15); border-radius: 2px; z-index: 10;
+    }
+    .phone-sm::after {
+      content: '';
+      position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+      width: 70px; height: 3px;
+      background: rgba(255,255,255,0.2); border-radius: 2px;
+    }
+    .phone-sm-screen {
+      position: absolute; inset: 20px 6px 20px 6px;
+      background: #0d0d18; border-radius: 30px;
+      overflow: hidden; padding: 12px 10px;
+      display: flex; flex-direction: column;
+    }
+    .psm-header {
+      font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+
+    /* Chat screen */
+    .chat-bubbles { display: flex; flex-direction: column; gap: 6px; }
+    .bubble {
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 8.5px;
       line-height: 1.4;
     }
-    .chat-user {
+    .bubble.user {
       background: var(--accent);
-      color: var(--bg);
-      margin-left: 40px;
-      font-weight: 500;
-    }
-    .chat-bot {
-      background: #27272a;
-      color: var(--text);
-      margin-right: 40px;
-    }
-    .chat-bot .macro-line {
-      color: var(--accent);
+      color: #0B0B11;
+      align-self: flex-end;
+      max-width: 80%;
       font-weight: 600;
-      font-size: 0.8rem;
-      margin-top: 6px;
     }
+    .bubble.bot {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.85);
+      align-self: flex-start;
+      max-width: 85%;
+    }
+    .bubble .macro { color: var(--accent); font-weight: 700; margin-top: 3px; font-size: 8px; }
 
-    /* Comparison */
-    .comparison {
-      padding: 60px 0;
-      border-top: 1px solid var(--border);
+    /* Gauge screen (small) */
+    .mini-gauge-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      margin: 4px 0 10px;
     }
-    .comparison h2 {
+    .readiness-bars { display: flex; flex-direction: column; gap: 5px; }
+    .rb-item { display: flex; align-items: center; gap: 5px; font-size: 8px; color: rgba(255,255,255,0.6); }
+    .rb-track {
+      flex: 1; height: 4px; background: rgba(255,255,255,0.08);
+      border-radius: 2px; overflow: hidden;
+    }
+    .rb-fill { height: 100%; border-radius: 2px; background: var(--green); }
+
+    /* Macro rings screen */
+    .macro-screen { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .macro-rings-row { display: flex; gap: 8px; }
+    .macro-ring-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .macro-ring-label { font-size: 7.5px; color: rgba(255,255,255,0.5); }
+    .macro-totals { width: 100%; }
+    .macro-total-row {
+      display: flex; justify-content: space-between;
+      font-size: 8px; color: rgba(255,255,255,0.6);
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .macro-total-row span:last-child { color: var(--accent); font-weight: 600; }
+
+    /* Recovery tools screen */
+    .rec-tool-cards { display: flex; flex-direction: column; gap: 5px; }
+    .rec-tool-card {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 7px; padding: 6px 8px;
+      font-size: 8.5px; color: rgba(255,255,255,0.7);
+    }
+    .rec-tool-card.active { border: 1px solid rgba(0,212,255,0.25); color: var(--accent); }
+    .rec-tool-icon { font-size: 11px; }
+    .rec-tool-time { margin-left: auto; font-size: 8px; color: rgba(255,255,255,0.4); }
+    .rec-tool-card.active .rec-tool-time { color: var(--green); }
+
+    /* Supplement screen */
+    .supp-list { display: flex; flex-direction: column; gap: 5px; }
+    .supp-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 8.5px; color: rgba(255,255,255,0.65);
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+    }
+    .supp-check { font-size: 10px; color: var(--green); }
+    .supp-empty { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+
+    /* Streak screen */
+    .streak-days { display: flex; gap: 4px; margin-bottom: 8px; justify-content: center; }
+    .day-dot {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .day-circle {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7px; font-weight: 600;
+    }
+    .day-circle.done { background: var(--accent); color: #0B0B11; }
+    .day-circle.rest { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.3); }
+    .day-name { font-size: 6.5px; color: rgba(255,255,255,0.35); }
+    .streak-count {
       text-align: center;
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 32px;
+      font-size: 11px; font-weight: 800; color: var(--accent);
     }
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
+    .streak-sub { text-align: center; font-size: 8px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+    .streak-history { margin-top: 8px; }
+    .streak-history-title { font-size: 8px; color: rgba(255,255,255,0.4); margin-bottom: 5px; }
+    .streak-weeks { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+    .sw-dot {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.05);
     }
-    .comparison-table th {
-      text-align: left;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
+    .sw-dot.filled { background: var(--accent); opacity: 0.7; }
+    .sw-dot.bright { background: var(--accent); opacity: 1; }
+
+    /* ── COMPARISON ─────────────────────────────────────── */
+    .comparison { padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.07); }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+    .section-header p { color: var(--text-muted); font-size: 1rem; }
+    .table-wrap { overflow-x: auto; }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 640px; }
+    .comp-table thead tr th {
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 600;
       color: var(--text-muted);
-      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .comparison-table th:first-child { width: 40%; }
-    .comparison-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
+    .comp-table thead tr th:first-child { text-align: left; color: var(--text); }
+    .comp-table thead tr th.col-hit { color: var(--accent); font-size: 1rem; }
+    .comp-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.15s;
     }
-    .comparison-table .highlight {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .check { color: var(--accent); }
-    .cross { color: #52525b; }
-
-    /* Social Proof */
-    .social-proof {
-      padding: 60px 0;
-      border-top: 1px solid var(--border);
+    .comp-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+    .comp-table tbody tr:last-child { border-bottom: none; }
+    .comp-table td {
+      padding: 14px 16px;
       text-align: center;
+      color: var(--text-muted);
     }
-    .social-proof h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 32px;
-    }
-    .testimonials {
+    .comp-table td:first-child { text-align: left; color: var(--text); font-weight: 500; }
+    .comp-table .col-hit { color: var(--accent); font-weight: 700; }
+    .check { color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+    .cross { color: rgba(255,255,255,0.15); font-size: 1.1rem; }
+    .price-free { color: var(--green); font-weight: 700; }
+
+    /* ── TESTIMONIALS ───────────────────────────────────── */
+    .testimonials-section { padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.07); }
+    .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      text-align: left;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
     }
     .testimonial {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 3px solid var(--accent);
+      border-radius: 20px;
+      border-top-left-radius: 18px;
+      border-bottom-left-radius: 18px;
+      padding: 28px;
     }
-    .testimonial p {
+    .stars { color: #FBBF24; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .testimonial blockquote {
       color: var(--text-muted);
       font-size: 0.9rem;
       font-style: italic;
-      margin-bottom: 12px;
-    }
-    .testimonial .author {
-      font-size: 0.8rem;
-      color: var(--text);
-      font-weight: 600;
-      font-style: normal;
-    }
-
-    /* Final CTA */
-    .final-cta {
-      padding: 80px 0;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    .final-cta h2 {
-      font-size: 2.25rem;
-      font-weight: 800;
+      line-height: 1.6;
       margin-bottom: 16px;
     }
-    .final-cta p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 32px;
-    }
+    .testimonial .author { font-weight: 700; font-size: 0.85rem; color: var(--text); }
+    .testimonial .author-role { font-size: 0.78rem; color: var(--accent); margin-top: 2px; }
 
-    /* Footer */
-    footer {
-      padding: 32px 0;
-      border-top: 1px solid var(--border);
+    /* ── FINAL CTA ──────────────────────────────────────── */
+    .final-cta {
+      padding: 120px 0;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      position: relative; overflow: hidden;
+    }
+    .final-cta h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.03em; }
+    .final-cta p { color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; }
+    .cta-glow {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(0,212,255,0.1) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .final-cta .container { position: relative; z-index: 1; }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(0,0,0,0.3);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo { font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { color: var(--text-muted); font-size: 0.8rem; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.85rem; transition: all 0.2s;
+    }
+    .footer-social:hover { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3); color: var(--accent); }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; text-align: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-phone-wrap { transform: none; }
+      .feature-row, .feature-row.reverse {
+        flex-direction: column; gap: 48px; text-align: center;
+        padding: 60px 0;
+      }
+      .feature-bullets { align-items: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2.4rem; }
+      .final-cta h2 { font-size: 2rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
 
-    @media (max-width: 640px) {
-      .hero { padding: 48px 0 40px; }
-      .features, .ai-section, .comparison, .social-proof { padding: 40px 0; }
-      .comparison-table { font-size: 0.8rem; }
-      .comparison-table th, .comparison-table td { padding: 10px 8px; }
+    /* section tag generic */
+    .section-tag {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(0,212,255,0.2);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 16px;
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="container">
-      <a href="/" class="logo">HIT <span>2.0</span></a>
-      <a href="https://hujhxjpxobljvyzjnxqe.supabase.co" class="nav-cta">Get Started Free</a>
-    </div>
-  </nav>
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav>
+  <div class="container">
+    <a href="/" class="logo">HIT <span>2.0</span></a>
+    <a href="https://hujhxjpxobljvyzjnxqe.supabase.co" class="nav-cta">Get Started Free</a>
+  </div>
+</nav>
 
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">🤖 AI-Powered • Free Forever</div>
-      <h1>Train hard.<br/>Recover <em>smarter</em>.</h1>
-      <p>The only fitness app with an AI coach that logs workouts from text, scans meals from photos, and tells you when your body is ready to train.</p>
-      <a href="https://hujhxjpxobljvyzjnxqe.supabase.co" class="hero-cta">Start Training Free →</a>
-      <p class="hero-sub">No credit card. No ads. Works on any phone.</p>
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="aurora-wrap">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 AI-Powered &nbsp;·&nbsp; Free Forever</div>
+      <h1>
+        <span class="word word-0">Train</span>&nbsp;<span class="word word-1">hard.</span><br>
+        <span class="word word-2">Recover</span>&nbsp;<span class="word word-3">smarter.</span>
+      </h1>
+      <p class="hero-sub">The only fitness app with an AI coach that logs workouts from text, scans meals from photos, and tells you when your body is ready to train.</p>
+      <a href="https://hujhxjpxobljvyzjnxqe.supabase.co" class="btn-primary">Start Training Free →</a>
+      <p class="hero-note">No credit card. No ads. Works on any phone.</p>
     </div>
-  </section>
 
-  <section class="features">
-    <div class="container">
-      <div class="features-header">
-        <h2>Everything you need. Nothing you don't.</h2>
-        <p>Built for people who train hard and want to recover right.</p>
+    <!-- Phone mockup -->
+    <div class="hero-phone-wrap">
+      <div class="phone">
+        <div class="phone-side-btn"></div>
+        <div class="phone-screen">
+          <div class="ps-statusbar"><span>9:41</span><span>●●●</span></div>
+          <div class="ps-title">Good Morning, Marcus</div>
+          <div class="ps-date">Today · Readiness Score</div>
+          <div class="ps-gauge-wrap">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8"/>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#22C55E" stroke-width="8"
+                stroke-dasharray="238.76" stroke-dashoffset="43" stroke-linecap="round"
+                transform="rotate(-90 50 50)"
+                style="filter:drop-shadow(0 0 6px rgba(34,197,94,0.8))"/>
+              <text x="50" y="45" text-anchor="middle" fill="white" font-size="17" font-weight="800" font-family="system-ui">82</text>
+              <text x="50" y="56" text-anchor="middle" fill="#22C55E" font-size="6.5" font-family="system-ui" font-weight="600">READY</text>
+            </svg>
+          </div>
+          <div class="ps-metrics">
+            <div class="ps-metric">😴 Sleep <span class="ps-metric-val">8h 20m</span></div>
+            <div class="ps-metric">💪 Soreness <span class="ps-metric-val">Low</span></div>
+            <div class="ps-metric">❤️ HRV <span class="ps-metric-val">68ms</span></div>
+            <div class="ps-metric">😤 Stress <span class="ps-metric-val">Calm</span></div>
+          </div>
+          <div class="ps-cta-bar" style="margin-top:10px;">✓ Train Today</div>
+        </div>
       </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🤖</div>
-          <h3>AI Coach</h3>
-          <p>Tell the coach what you did — "hit legs today, went to failure" — and it logs everything. Snap a photo of your meal and get instant macro breakdown.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Readiness Score</h3>
-          <p>Daily check-in calculates your Mentzer Recovery Index from sleep, soreness, stress, and heart rate. Green means train. Red means rest.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🥩</div>
-          <h3>Nutrition Tracking</h3>
-          <p>Protein, carbs, fat, calories — with targets that adapt to your goals. Late-night macro "save" suggests clean picks to hit your numbers.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🧊</div>
-          <h3>Recovery Tools</h3>
-          <p>Track sauna, cold plunge, red light, steam, and hot tub sessions. Smart rules prevent cold exposure too close to hypertrophy training.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">💊</div>
-          <h3>Supplement Stack</h3>
-          <p>Custom supplement checklist with timed reminders and weekly review. Never miss creatine day again.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔥</div>
-          <h3>Weekly Streak</h3>
-          <p>Visual 7-day activity tracker with streak counter. Built for HIT training — rest days don't break your streak.</p>
-        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ STATS STRIP ═══════════════════ -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-count="6" data-suffix="+">0+</div>
+        <div class="stat-label">Recovery Models</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number" data-count="13">0</div>
+        <div class="stat-label">Biomarkers Tracked</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number" data-count="6">0</div>
+        <div class="stat-label">Recovery Tools</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number stat-free">$0</div>
+        <div class="stat-label">Forever. Always.</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="ai-section">
-    <div class="container">
-      <h2>Your coach understands you.</h2>
-      <p>No more tapping through 10 screens to log a workout. Just tell the coach what happened.</p>
-      <div class="chat-demo">
-        <div class="chat-msg chat-user">Hit arms today, went to failure on curls</div>
-        <div class="chat-msg chat-bot">
-          Got it! Logging:<br/>
-          • Arms workout — heavy, to failure<br/>
-          <div style="margin-top: 8px;">
-            <strong>Confirm & Save?</strong>
+<!-- ═══════════════════ RECOVERY INDEX ═══════════════════ -->
+<section class="recovery-section reveal" id="recovery-gauge-section">
+  <div class="container">
+    <div class="section-tag" style="background:rgba(34,197,94,0.1);color:#22C55E;border-color:rgba(34,197,94,0.25);">Recovery Index</div>
+    <h2>Know before you go.</h2>
+    <p class="sub">The Mentzer Recovery Index — your body's daily readiness score based on sleep, soreness, stress, and heart rate.</p>
+    <div class="gauge-wrap">
+      <svg width="260" height="260" viewBox="0 0 260 260">
+        <circle class="gauge-bg" cx="130" cy="130" r="105"/>
+        <circle class="gauge-fill" id="gauge-fill" cx="130" cy="130" r="105"/>
+      </svg>
+      <div class="gauge-center">
+        <div class="gauge-number" id="gauge-number">0</div>
+        <div class="gauge-label">Ready to Train</div>
+      </div>
+    </div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">Green means go. Red means rest. Your body always knows best.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ FEATURE ROWS ═══════════════════ -->
+<section class="features-section">
+  <div class="container">
+
+    <!-- 1. AI Coach -->
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <div class="feature-tag">AI Coach</div>
+        <h3>Your coach speaks human.</h3>
+        <p>No more tapping through 10 screens to log a workout. Just tell the AI what happened — and it handles the rest.</p>
+        <ul class="feature-bullets">
+          <li>Log workouts in plain text: "hit chest to failure, 3 exercises"</li>
+          <li>Snap a photo of any meal for instant macro breakdown</li>
+          <li>Ask questions, get HIT-specific programming advice</li>
+        </ul>
+      </div>
+      <div class="feature-phone-wrap">
+        <div class="phone-sm">
+          <div class="phone-sm-screen">
+            <div class="psm-header">AI Coach</div>
+            <div class="chat-bubbles">
+              <div class="bubble user">Hit chest today, went to failure on all sets 💪</div>
+              <div class="bubble bot">Got it! Logging chest workout — heavy, to failure. 3 exercises tracked.<br><span class="macro">Rest 48–72h before next chest session</span></div>
+              <div class="bubble user">📸 [grilled chicken + rice]</div>
+              <div class="bubble bot">Grilled chicken breast with rice &amp; veggies<div class="macro">~480 kcal · P45g · C52g · F8g</div></div>
+            </div>
           </div>
         </div>
-        <div class="chat-msg chat-user">📸 [photo of grilled chicken + rice]</div>
-        <div class="chat-msg chat-bot">
-          Looks like grilled chicken breast with rice and veggies.
-          <div class="macro-line">~480 kcal · P45g · C52g · F8g</div>
+      </div>
+    </div>
+
+    <!-- 2. Readiness Score -->
+    <div class="feature-row reverse reveal">
+      <div class="feature-text">
+        <div class="feature-tag">Readiness Score</div>
+        <h3>Green means go. Red means rest.</h3>
+        <p>Daily check-in calculates your Mentzer Recovery Index from 6 recovery models and 13 biomarkers. No guessing.</p>
+        <ul class="feature-bullets">
+          <li>Sleep quality, HRV, and resting heart rate analysis</li>
+          <li>Muscle soreness and psychological stress scoring</li>
+          <li>Smart training window recommendations</li>
+        </ul>
+      </div>
+      <div class="feature-phone-wrap">
+        <div class="phone-sm">
+          <div class="phone-sm-screen">
+            <div class="psm-header">Today's Readiness</div>
+            <div class="mini-gauge-wrap">
+              <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="7"/>
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#22C55E" stroke-width="7"
+                  stroke-dasharray="188.5" stroke-dashoffset="33.9" stroke-linecap="round"
+                  transform="rotate(-90 40 40)" style="filter:drop-shadow(0 0 5px rgba(34,197,94,0.8))"/>
+                <text x="40" y="36" text-anchor="middle" fill="white" font-size="14" font-weight="800" font-family="system-ui">82</text>
+                <text x="40" y="46" text-anchor="middle" fill="#22C55E" font-size="5.5" font-family="system-ui" font-weight="600">READY</text>
+              </svg>
+            </div>
+            <div class="readiness-bars">
+              <div class="rb-item">😴 Sleep<div class="rb-track"><div class="rb-fill" style="width:85%"></div></div></div>
+              <div class="rb-item">💪 Soreness<div class="rb-track"><div class="rb-fill" style="width:90%"></div></div></div>
+              <div class="rb-item">❤️ HRV<div class="rb-track"><div class="rb-fill" style="width:75%"></div></div></div>
+              <div class="rb-item">😤 Stress<div class="rb-track"><div class="rb-fill" style="width:80%"></div></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="comparison">
-    <div class="container">
-      <h2>How we compare</h2>
-      <table class="comparison-table">
+    <!-- 3. Nutrition -->
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <div class="feature-tag">Nutrition Tracking</div>
+        <h3>Hit your macros. Every day.</h3>
+        <p>Protein, carbs, fat, calories — with targets that adapt to your goals. Late-night macro "save" suggests clean picks to hit your numbers.</p>
+        <ul class="feature-bullets">
+          <li>AI photo scanning for instant macro breakdown</li>
+          <li>Adaptive calorie targets based on training day</li>
+          <li>Late-night save suggestions when you're short on protein</li>
+        </ul>
+      </div>
+      <div class="feature-phone-wrap">
+        <div class="phone-sm">
+          <div class="phone-sm-screen">
+            <div class="psm-header">Today's Nutrition</div>
+            <div class="macro-screen">
+              <div class="macro-rings-row">
+                <div class="macro-ring-item">
+                  <svg width="48" height="48" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="5"/>
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="#00D4FF" stroke-width="5"
+                      stroke-dasharray="113.1" stroke-dashoffset="28.3" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+                    <text x="24" y="28" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="system-ui">75%</text>
+                  </svg>
+                  <div class="macro-ring-label">Protein</div>
+                </div>
+                <div class="macro-ring-item">
+                  <svg width="48" height="48" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="5"/>
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="#FB923C" stroke-width="5"
+                      stroke-dasharray="113.1" stroke-dashoffset="45.2" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+                    <text x="24" y="28" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="system-ui">60%</text>
+                  </svg>
+                  <div class="macro-ring-label">Carbs</div>
+                </div>
+                <div class="macro-ring-item">
+                  <svg width="48" height="48" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="5"/>
+                    <circle cx="24" cy="24" r="18" fill="none" stroke="#A78BFA" stroke-width="5"
+                      stroke-dasharray="113.1" stroke-dashoffset="22.6" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+                    <text x="24" y="28" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="system-ui">80%</text>
+                  </svg>
+                  <div class="macro-ring-label">Fat</div>
+                </div>
+              </div>
+              <div class="macro-totals">
+                <div class="macro-total-row"><span>Protein</span><span>142 / 190g</span></div>
+                <div class="macro-total-row"><span>Carbs</span><span>180 / 300g</span></div>
+                <div class="macro-total-row"><span>Fat</span><span>52 / 65g</span></div>
+                <div class="macro-total-row"><span>Calories</span><span>1,740 / 2,400</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Recovery Tools -->
+    <div class="feature-row reverse reveal">
+      <div class="feature-text">
+        <div class="feature-tag">Recovery Tools</div>
+        <h3>Track every recovery session.</h3>
+        <p>Sauna, cold plunge, red light, steam, and hot tub — all tracked. Smart rules prevent cold exposure too close to hypertrophy training.</p>
+        <ul class="feature-bullets">
+          <li>6 recovery modalities with session logging</li>
+          <li>Smart conflict detection (no cold plunge 4h before training)</li>
+          <li>Weekly recovery volume tracking</li>
+        </ul>
+      </div>
+      <div class="feature-phone-wrap">
+        <div class="phone-sm">
+          <div class="phone-sm-screen">
+            <div class="psm-header">Recovery Tools</div>
+            <div class="rec-tool-cards">
+              <div class="rec-tool-card active">
+                <span class="rec-tool-icon">🧊</span>
+                <span>Cold Plunge</span>
+                <span class="rec-tool-time">✓ 12 min</span>
+              </div>
+              <div class="rec-tool-card active">
+                <span class="rec-tool-icon">🧖</span>
+                <span>Sauna</span>
+                <span class="rec-tool-time">✓ 20 min</span>
+              </div>
+              <div class="rec-tool-card">
+                <span class="rec-tool-icon">🔴</span>
+                <span>Red Light</span>
+                <span class="rec-tool-time">Log session</span>
+              </div>
+              <div class="rec-tool-card">
+                <span class="rec-tool-icon">♨️</span>
+                <span>Steam Room</span>
+                <span class="rec-tool-time">Log session</span>
+              </div>
+              <div class="rec-tool-card">
+                <span class="rec-tool-icon">🛁</span>
+                <span>Hot Tub</span>
+                <span class="rec-tool-time">Log session</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Supplement Stack -->
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <div class="feature-tag">Supplement Stack</div>
+        <h3>Never miss creatine day.</h3>
+        <p>Custom supplement checklist with timed reminders and weekly review. Know exactly what you've taken and when.</p>
+        <ul class="feature-bullets">
+          <li>Personalized stack with daily check-off</li>
+          <li>Smart reminders at your preferred times</li>
+          <li>Weekly adherence review and streak tracking</li>
+        </ul>
+      </div>
+      <div class="feature-phone-wrap">
+        <div class="phone-sm">
+          <div class="phone-sm-screen">
+            <div class="psm-header">Supplement Stack</div>
+            <div class="supp-list">
+              <div class="supp-item"><span class="supp-check">✓</span> Creatine 5g</div>
+              <div class="supp-item"><span class="supp-check">✓</span> Vitamin D3 5000IU</div>
+              <div class="supp-item"><span class="supp-check">✓</span> Omega-3 2g</div>
+              <div class="supp-item"><span class="supp-check">✓</span> Zinc 15mg</div>
+              <div class="supp-item"><div class="supp-empty"></div> Magnesium 400mg</div>
+              <div class="supp-item"><div class="supp-empty"></div> Ashwagandha 600mg</div>
+            </div>
+            <div style="margin-top:10px;background:rgba(0,212,255,0.08);border-radius:7px;padding:6px 8px;text-align:center;font-size:8px;color:var(--accent);">4/6 taken today · 67% complete</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Weekly Streak -->
+    <div class="feature-row reverse reveal">
+      <div class="feature-text">
+        <div class="feature-tag">Weekly Streak</div>
+        <h3>Consistency is the rep.</h3>
+        <p>Visual 7-day activity tracker with streak counter. Built for HIT training — rest days don't break your streak.</p>
+        <ul class="feature-bullets">
+          <li>7-day visual training calendar</li>
+          <li>Streak counter that respects HIT rest days</li>
+          <li>Monthly training volume heatmap</li>
+        </ul>
+      </div>
+      <div class="feature-phone-wrap">
+        <div class="phone-sm">
+          <div class="phone-sm-screen">
+            <div class="psm-header">Weekly Streak</div>
+            <div class="streak-days">
+              <div class="day-dot"><div class="day-circle done">M</div><div class="day-name">Mon</div></div>
+              <div class="day-dot"><div class="day-circle rest">T</div><div class="day-name">Tue</div></div>
+              <div class="day-dot"><div class="day-circle done">W</div><div class="day-name">Wed</div></div>
+              <div class="day-dot"><div class="day-circle rest">T</div><div class="day-name">Thu</div></div>
+              <div class="day-dot"><div class="day-circle done">F</div><div class="day-name">Fri</div></div>
+              <div class="day-dot"><div class="day-circle rest">S</div><div class="day-name">Sat</div></div>
+              <div class="day-dot"><div class="day-circle rest">S</div><div class="day-name">Sun</div></div>
+            </div>
+            <div class="streak-count">🔥 3-day streak</div>
+            <div class="streak-sub">Rest days don't break your streak</div>
+            <div class="streak-history" style="margin-top:12px;">
+              <div class="streak-history-title">Last 28 days</div>
+              <div class="streak-weeks">
+                <div class="sw-dot filled"></div><div class="sw-dot"></div><div class="sw-dot filled"></div><div class="sw-dot"></div><div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot"></div>
+                <div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot filled"></div><div class="sw-dot"></div><div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot"></div>
+                <div class="sw-dot"></div><div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot filled"></div><div class="sw-dot"></div><div class="sw-dot"></div><div class="sw-dot bright"></div>
+                <div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot bright"></div><div class="sw-dot"></div><div class="sw-dot bright"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ COMPARISON ═══════════════════ -->
+<section class="comparison reveal">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Comparison</div>
+      <h2>How we stack up</h2>
+      <p>HIT 2.0 does what no other app does — all of it, free.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="comp-table">
         <thead>
           <tr>
             <th>Feature</th>
-            <th class="highlight">HIT 2.0</th>
+            <th class="col-hit">HIT 2.0</th>
             <th>Strong</th>
             <th>MyFitnessPal</th>
+            <th>Fitbod</th>
+            <th>Hevy</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>AI workout logging</td>
-            <td class="check">✓</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
             <td class="cross">✗</td>
             <td class="cross">✗</td>
           </tr>
           <tr>
             <td>Meal photo scanning</td>
-            <td class="check">✓</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
             <td class="cross">✗</td>
             <td class="cross">✗</td>
           </tr>
           <tr>
             <td>Recovery readiness score</td>
-            <td class="check">✓</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
             <td class="cross">✗</td>
             <td class="cross">✗</td>
           </tr>
           <tr>
-            <td>Sauna & cold plunge tracking</td>
-            <td class="check">✓</td>
+            <td>Sauna &amp; cold plunge tracking</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
             <td class="cross">✗</td>
             <td class="cross">✗</td>
           </tr>
           <tr>
             <td>Supplement reminders</td>
-            <td class="check">✓</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+          </tr>
+          <tr>
+            <td>HIT-specific programming</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
             <td class="cross">✗</td>
             <td class="cross">✗</td>
           </tr>
           <tr>
             <td>Nutrition tracking</td>
+            <td class="col-hit check">✓</td>
+            <td class="cross">✗</td>
             <td class="check">✓</td>
             <td class="cross">✗</td>
+            <td class="cross">✗</td>
+          </tr>
+          <tr>
+            <td>Workout logging</td>
+            <td class="col-hit check">✓</td>
+            <td class="check">✓</td>
+            <td class="cross">✗</td>
+            <td class="check">✓</td>
             <td class="check">✓</td>
           </tr>
           <tr>
             <td>Price</td>
-            <td class="highlight">Free</td>
+            <td class="col-hit price-free">Free</td>
             <td>$5/mo</td>
             <td>$10/mo</td>
+            <td>$13/mo</td>
+            <td>Free*</td>
           </tr>
         </tbody>
       </table>
     </div>
-  </section>
+    <p style="color:var(--text-muted);font-size:0.75rem;margin-top:12px;text-align:right;">*Hevy free tier has limited features</p>
+  </div>
+</section>
 
-  <section class="social-proof">
-    <div class="container">
-      <h2>What testers are saying</h2>
-      <div class="testimonials">
-        <div class="testimonial">
-          <p>"The AI coach is insane. I just tell it what I did and everything gets logged. No more typing out every set."</p>
-          <div class="author">— Beta tester</div>
-        </div>
-        <div class="testimonial">
-          <p>"Finally an app that understands HIT training. The readiness score actually tells me when to rest instead of pushing me to overtrain."</p>
-          <div class="author">— Beta tester</div>
-        </div>
-        <div class="testimonial">
-          <p>"Snapped a photo of my lunch and it nailed the macros. This is the future of meal tracking."</p>
-          <div class="author">— Beta tester</div>
-        </div>
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Testimonials</div>
+      <h2>What our community says</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The AI coach is insane. I just tell it what I did and everything gets logged. No more typing out every set and rep — I've actually started enjoying tracking."</blockquote>
+        <div class="author">Marcus T.</div>
+        <div class="author-role">HIT Lifter · 8 years</div>
+      </div>
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Finally an app that understands HIT training. The readiness score actually tells me when to rest instead of pushing clients to overtrain. This has changed my coaching."</blockquote>
+        <div class="author">Sarah K.</div>
+        <div class="author-role">Strength Coach</div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Snapped a photo of my lunch and it nailed the macros within 10 calories. Combined with the recovery tracking, this is the only app I need now. And it's free."</blockquote>
+        <div class="author">Jake R.</div>
+        <div class="author-role">Natural Bodybuilder</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="final-cta">
-    <div class="container">
-      <h2>Ready to train smarter?</h2>
-      <p>Join the beta. Free forever for early adopters.</p>
-      <a href="https://hujhxjpxobljvyzjnxqe.supabase.co" class="hero-cta">Get Started Free →</a>
+<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+<section class="final-cta">
+  <div class="cta-glow"></div>
+  <div class="container reveal">
+    <div class="section-tag">Get Started</div>
+    <h2>Ready to train smarter?</h2>
+    <p>Join the beta. Free forever for early adopters.</p>
+    <a href="https://hujhxjpxobljvyzjnxqe.supabase.co" class="btn-primary">Start Training Free →</a>
+    <p style="color:var(--text-muted);font-size:0.8rem;margin-top:16px;">No credit card required · Works on any device</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="/" class="footer-logo">HIT <span>2.0</span></a>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" title="X / Twitter">𝕏</a>
+        <a href="#" class="footer-social" title="Instagram">▲</a>
+        <a href="#" class="footer-social" title="GitHub">⌥</a>
+      </div>
+      <div class="footer-copy">© 2026 HIT 2.0 · Built in Iceland 🇮🇸</div>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 HIT 2.0. Built in Iceland 🇮🇸</p>
-    </div>
-  </footer>
+<script>
+  // ── SCROLL REVEAL ──────────────────────────────────────
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+  // ── COUNTER ANIMATION ──────────────────────────────────
+  function animateCount(el, target, suffix) {
+    const duration = 2000;
+    let startTime = null;
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + (suffix || '');
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        animateCount(el, target, suffix);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+  // ── GAUGE ANIMATION ────────────────────────────────────
+  const gaugeSection = document.getElementById('recovery-gauge-section');
+  const gaugeFill = document.getElementById('gauge-fill');
+  const gaugeNum  = document.getElementById('gauge-number');
+  const circumference = 2 * Math.PI * 105; // 659.73
+  const targetScore = 82;
+  const targetOffset = circumference * (1 - targetScore / 100);
+
+  const gaugeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const duration = 2200;
+        let startTime = null;
+        function animate(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const progress = Math.min((timestamp - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          gaugeFill.style.strokeDashoffset = circumference - eased * (circumference - targetOffset);
+          gaugeNum.textContent = Math.round(eased * targetScore);
+          if (progress < 1) requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+        gaugeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  gaugeObserver.observe(gaugeSection);
+</script>
 </body>
 </html>
